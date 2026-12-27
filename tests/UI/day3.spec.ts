@@ -19,11 +19,11 @@ test("Validate browser actions", async ({ page }) => {
   await expect(
     page.getByRole("radio", { name: "Male", exact: true }),
   ).toBeChecked();
-  await page.getByRole("checkbox", { name: "sunday" }).click();
+  await page.getByRole("checkbox", { name: "sunday" }).check();
   await expect(page.getByRole("checkbox", { name: "sunday" })).toBeChecked();
-  await page.getByRole("checkbox", { name: "tuesday" }).click();
+  await page.getByRole("checkbox", { name: "tuesday" }).check();
   await expect(page.getByRole("checkbox", { name: "tuesday" })).toBeChecked();
-  await page.getByRole("checkbox", { name: "thursday" }).click();
+  await page.getByRole("checkbox", { name: "thursday" }).check();
   await expect(page.getByRole("checkbox", { name: "thursday" })).toBeChecked();
 
   await page.getByLabel("Country:").selectOption("uk");
@@ -36,7 +36,7 @@ test("Validate browser actions", async ({ page }) => {
   //Date Picker
   await page.locator("#datepicker").click();
   await page.locator(".ui-icon-circle-triangle-w").click();
-  const calendar = await page.locator(".ui-datepicker-calendar");
+  const calendar = page.locator(".ui-datepicker-calendar");
   await calendar.getByRole("link", { name: "21", exact: true }).click();
 
   await page.locator("//input[@id='txtDate']").click();
@@ -53,13 +53,13 @@ test("Validate browser actions", async ({ page }) => {
       "C:\\Users\\shubh\\OneDrive\\Desktop\\Switch preparation\\Shubham_Tingare_QA_Automation_2YOE.pdf",
     );
 
-  const singleFileForm = await page.locator("#singleFileForm");
+  const singleFileForm = page.locator("#singleFileForm");
   await singleFileForm.locator("//button[@type='submit']").click();
   await expect(page.locator("#singleFileStatus")).toContainText(
     "Single file selected",
   );
 
-  const multipleFilesForm = await page.locator("#multipleFilesForm");
+  const multipleFilesForm = page.locator("#multipleFilesForm");
   await page
     .locator("#multipleFilesInput")
     .setInputFiles([
@@ -76,7 +76,6 @@ test("Validate browser actions", async ({ page }) => {
   const rowCount = await rows.count();
   for (let i = 0; i < rowCount; i++) {
     const data = await rows.nth(i).locator("td").allTextContents();
-    console.log(data);
   }
 
   //Simple alert
@@ -115,14 +114,13 @@ test("Validate browser actions", async ({ page }) => {
 
   await page.getByRole("button", { name: "Copy Text" }).dblclick();
   await page.locator(".dropbtn").hover();
-  const dropdownContent = await page.locator(".dropdown-content");
+  const dropdownContent = page.locator(".dropdown-content");
   await dropdownContent.getByRole("link", { name: "Mobiles" }).click();
   await page.locator(".start").click();
   await page.locator(".stop").click();
 
   //slider
-  await page.pause();
-  const leftSlider = await page
+  const leftSlider = page
     .locator("//span[@class='ui-slider-handle ui-corner-all ui-state-default']")
     .first();
   const bb = await leftSlider.boundingBox();
@@ -133,7 +131,7 @@ test("Validate browser actions", async ({ page }) => {
     await page.mouse.up();
   }
 
-  const rightSlider = await page.locator("span.ui-slider-handle").nth(1);
+  const rightSlider = page.locator("span.ui-slider-handle").nth(1);
   const bb2 = await rightSlider.boundingBox();
   if (bb2) {
     await page.mouse.move(bb2.x + bb2.width / 2, bb2.y + bb2.height / 2);
